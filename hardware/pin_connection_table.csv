@@ -1,0 +1,24 @@
+﻿ref,pin,function,net,role,connection_note
+U1,1,SCK,I2S_SCK,输入,FPGA 提供 3.072 MHz 位时钟
+U1,2,SD,I2S_SD,三态输出,左槽有效数据送 FPGA 输入
+U1,3,WS,I2S_WS,输入,FPGA 提供 48 kHz 字选择
+U1,4,L/R,GND,配置输入,固定低电平选择左槽
+U1,5,GND,GND,地,独立焊盘必须接地
+U1,6,GND,GND,地,C1 就近回流
+U1,7,VDD,+3V3,电源输入,C1 就近去耦
+U1,8,CHIPEN,+3V3,使能输入,常高使能
+U1,9,GND,GND,地,声孔外围环形焊盘接地
+J1,1,3.3V,+3V3,电源输入,仅接经确认的 3.3 V
+J1,2,SCK,I2S_SCK,板输入,FPGA 输出待选
+J1,3,WS,I2S_WS,板输入,FPGA 输出待选
+J1,4,SD,I2S_SD,板输出,FPGA 输入待选
+J1,5,GND,GND,地,与开发板共地
+C1,1,100 nF,+3V3,无极性,接 U1.7
+C1,2,100 nF,GND,无极性,接 U1.6
+R1,1,100 kΩ,I2S_SD,无极性,SD 下拉
+R1,2,100 kΩ,GND,无极性,下拉回路
+TP1,1,VDD,+3V3,测试焊盘,测供电及纹波
+TP2,1,SCK,I2S_SCK,测试焊盘,测位时钟
+TP3,1,WS,I2S_WS,测试焊盘,测帧率及相位
+TP4,1,SD,I2S_SD,测试焊盘,查看左槽数据
+TP5,1,GND,GND,测试焊盘,探头地
