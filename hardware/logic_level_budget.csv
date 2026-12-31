@@ -1,0 +1,15 @@
+﻿方向,网络,电平,VCCIO_V,驱动端保证限值_V,接收端逻辑门限_V,静态裕量公式_V,正裕量必要条件,数值裕量_V,缺失项,来源_代号见审查报告
+FPGA至PUI,SCK,H,3.300,VOHmin 2.900 @ IOH −4mA,VIHmin未知,2.900 − VIHmin_M,VIHmin_M < 2.900,未知,麦克风输入门限及负载,G表3-11和3-12 | P第1/3/6页 | E第1–3页
+FPGA至PUI,SCK,L,3.300,VOLmax 0.400 @ IOL 4mA,VILmax未知,VILmax_M − 0.400,VILmax_M > 0.400,未知,麦克风输入门限及负载,G表3-11和3-12 | P第1/3/6页 | E第1–3页
+FPGA至PUI,WS,H,3.300,VOHmin 2.900 @ IOH −4mA,VIHmin未知,2.900 − VIHmin_M,VIHmin_M < 2.900,未知,麦克风输入门限及负载,G表3-11和3-12 | P第1/3/6页 | E第1–3页
+FPGA至PUI,WS,L,3.300,VOLmax 0.400 @ IOL 4mA,VILmax未知,VILmax_M − 0.400,VILmax_M > 0.400,未知,麦克风输入门限及负载,G表3-11和3-12 | P第1/3/6页 | E第1–3页
+FPGA至PUI,SCK,H,3.135,VOHmin 2.735 @ IOH −4mA,VIHmin未知,2.735 − VIHmin_M,VIHmin_M < 2.735,未知,麦克风输入门限及负载,G表3-11和3-12 | P第1/3/6页 | E第1–3页
+FPGA至PUI,SCK,L,3.135,VOLmax 0.400 @ IOL 4mA,VILmax未知,VILmax_M − 0.400,VILmax_M > 0.400,未知,麦克风输入门限及负载,G表3-11和3-12 | P第1/3/6页 | E第1–3页
+FPGA至PUI,WS,H,3.135,VOHmin 2.735 @ IOH −4mA,VIHmin未知,2.735 − VIHmin_M,VIHmin_M < 2.735,未知,麦克风输入门限及负载,G表3-11和3-12 | P第1/3/6页 | E第1–3页
+FPGA至PUI,WS,L,3.135,VOLmax 0.400 @ IOL 4mA,VILmax未知,VILmax_M − 0.400,VILmax_M > 0.400,未知,麦克风输入门限及负载,G表3-11和3-12 | P第1/3/6页 | E第1–3页
+FPGA至PUI,SCK,H,3.600,VOHmin 3.200 @ IOH −4mA,VIHmin未知,3.200 − VIHmin_M,VIHmin_M < 3.200,未知,麦克风输入门限及负载,G表3-11和3-12 | P第1/3/6页 | E第1–3页
+FPGA至PUI,SCK,L,3.600,VOLmax 0.400 @ IOL 4mA,VILmax未知,VILmax_M − 0.400,VILmax_M > 0.400,未知,麦克风输入门限及负载,G表3-11和3-12 | P第1/3/6页 | E第1–3页
+FPGA至PUI,WS,H,3.600,VOHmin 3.200 @ IOH −4mA,VIHmin未知,3.200 − VIHmin_M,VIHmin_M < 3.200,未知,麦克风输入门限及负载,G表3-11和3-12 | P第1/3/6页 | E第1–3页
+FPGA至PUI,WS,L,3.600,VOLmax 0.400 @ IOL 4mA,VILmax未知,VILmax_M − 0.400,VILmax_M > 0.400,未知,麦克风输入门限及负载,G表3-11和3-12 | P第1/3/6页 | E第1–3页
+PUI至FPGA,SD,H,3.135~3.600,VOHmin未知,VIHmin 2.000,VOHmin_M − 2.000,VOHmin_M > 2.000,未知,麦克风VOH与IOH及适用条件,G表3-8和3-11和3-12 | P第1/3/6页 | E第1–3页
+PUI至FPGA,SD,L,3.135~3.600,VOLmax未知,VILmax 0.800,0.800 − VOLmax_M,VOLmax_M < 0.800,未知,麦克风VOL与IOL及适用条件,G表3-8和3-11和3-12 | P第1/3/6页 | E第1–3页
