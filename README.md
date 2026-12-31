@@ -1,5 +1,52 @@
 # FPGA 实时音频频谱分析仪
 
+## W1-T03 · 音高映射与音分偏差
+
+### 复现实验
+
+在仓库根目录用 Python 3.11 或更高版本运行。已有前两次实验环境时，只需执行最后两行。
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m unittest discover -v
+.\.venv\Scripts\python.exe pitch_mapping.py
+```
+
+测试命令同时运行历史测试和 [音高测试](test_pitch_mapping.py)。[实验脚本](pitch_mapping.py) 写入 [七组实测数据](pitch_results.csv)，全部通过后生成下图。任一组未通过则以非零退出码结束。
+
+![上图显示相对标准音的偏差，下图显示相对真实输入的估计误差](pitch_error_comparison.png)
+
+### 十二平均律与独立接口
+
+每个八度分为 12 个半音，每个半音为 100 cents。A4 对应 440 Hz 和 MIDI 69。独立函数 `map_pitch(frequency)` 只使用 Python 标准库，可直接接收以 Hz 表示的频率。
+
+```python
+from pitch_mapping import map_pitch
+
+pitch = map_pitch(440.0)
+if pitch is not None:
+    print(pitch.midi, pitch.note, pitch.octave, pitch.reference_hz, pitch.cents)
+```
+
+1. 计算连续音高 `m = 69 + 12 * log2(f / 440)`。取最近整数 n，恰好在两个半音的几何平均频率时选较高音。为抵消浮点误差，距中点不超过 1e-12 个半音时按中点处理。
+2. 用 `n % 12` 从 C 开始查音名，变化音统一写成升号形式。八度为 `n // 12 - 1`，所以 MIDI 71 为 B4，72 为 C5。
+3. 标准频率为 `f_ref = 440 * 2 ** ((n - 69) / 12)`。偏差为 `cents = 1200 * log2(f / f_ref)`，正值偏高，负值偏低。
+
+非正数、非有限值、非实数或舍入后超出 MIDI 0～127 的频率返回 None。完整链路调用 `analyze_frame(samples)`。静音、无效帧或插值失败时保留上游状态，频率与音高均返回 None。上游报告成功但频率无法映射时返回 `invalid_frequency`。CSV 对无效估计留空，`status` 记录链路状态，`passed` 记录验收结论。
+
+### 两类验证与结果解读
+
+- **独立映射**。直接输入标准频率，验证 A4、C4、C#4、B4 到 C5 的八度切换、MIDI 两端、半音中点和 ±25 cents。此组不经过 FFT。
+- **完整链路**。对每个频率生成幅度 1、初相位 0 的单帧正弦波，复用 W1-T02 的 48000 Hz 采样、1024 点去均值、Hann 窗、实数 FFT 与对数幅度三点插值，再映射音高。七组依次识别为 A3、C4、E4、A4、A4、A4、A5。仅 440 Hz 额外要求绝对偏差不超过 5 cents，实测 +2.410 cents。
+
+CSV 的 `deviation_cents` 以标准音为基准。`error_hz` 为估计频率减输入频率，`error_cents` 为 `1200 * log2(estimated_hz / input_hz)`。例如 435 Hz 估计为 435.746815 Hz，相对 A4 偏低 16.816 cents，相对实际输入却偏高 2.970 cents。图中两幅子图的纵轴范围不同。
+
+音分衡量频率比，相同的 Hz 偏差在低频处对应更大的音分误差。220 Hz 识别为 A3，估计误差为 −5.822 cents。单峰算法在强谐波或多音输入下可能选中其他频率，本次结果仅验证理想单音。
+
+---
+
+
 ## W1-T02 · 三点峰值插值与频率精度验证
 
 在仓库根目录运行以下 PowerShell 命令。使用 Python 3.11 或更高版本。已有 W1-T01 虚拟环境时只需执行最后两行。
