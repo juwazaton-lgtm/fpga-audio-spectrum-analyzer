@@ -36,6 +36,45 @@
 
 ---
 
+## W1-T17 · 算法鲁棒性与已知局限
+
+**冻结基准**为 [W1-T16 提交 ba365698a2ab68c89ec7d3a564ae67994e87f832](https://github.com/juwazaton-lgtm/fpga-audio-spectrum-analyzer/tree/ba365698a2ab68c89ec7d3a564ae67994e87f832)。该快照保留完整 Python 黄金参考模型、ROM、[三组逐级向量](https://github.com/juwazaton-lgtm/fpga-audio-spectrum-analyzer/tree/ba365698a2ab68c89ec7d3a564ae67994e87f832/test_vectors/e2e)及结果。W1-T17 只调用原接口，沿用默认功率下限 1。
+
+[简要报告](pipeline_robustness_report.md) · [实验脚本](pipeline_robustness.py) · [自动化测试](test_pipeline_robustness.py) · [逐帧数据](pipeline_robustness_results.csv) · [工况汇总](pipeline_robustness_summary.csv) · [对比图](pipeline_robustness_comparison.png)
+
+在仓库根目录用 PowerShell 复现。实验使用 Python 3.13.9、NumPy 2.6.0、Matplotlib 3.11.2。信号由种子 102417 与帧号确定。测试重新计算全部 400 帧，逐字段核对两份 CSV。压力场景中输出非目标音符的帧也参与回归。
+
+```powershell
+python pipeline_robustness.py
+$env:PYTHONHASHSEED = '0'
+python -X dev -m unittest discover
+```
+
+本机默认单进程测试曾异常退出，原因未确定。上述开发模式完整运行通过。也已按模块在独立进程中逐一验证，复现命令如下。
+
+```powershell
+Get-ChildItem test_*.py | ForEach-Object {
+    python -m unittest $_.BaseName
+    if ($LASTEXITCODE -ne 0) { throw $_.Name }
+}
+```
+
+20 种工况各 20 帧，均无削顶。所有单音和加噪单音都命中 A4，但最弱单音的平均绝对偏差达到 9.896 cents。纯噪声有 32/40 帧误报音符。二次谐波较强时可能选中高八度的 A5，双音只能输出一个峰。合成样本尚不能说明真实环境下的检出率或麦克风静音阈值。
+
+### FPGA 面试与复试问答
+
+**1. 为什么频谱会泄漏，加 Hann 窗后等幅双音的峰高为什么仍可能不同？**
+
+有限长度采样相当于截取一段信号。帧内不是整数个周期时，周期延拓的接缝可能突变，能量分散到多个频点。Hann 窗减小接缝突变和旁瓣，但主瓣仍有宽度。两音离最近频点的距离不同，离散频谱采到的峰高也会不同。
+
+**2. 为什么 0 dB 信噪比仍能识别 A4，纯噪声却也会输出音符？**
+
+0 dB 表示整帧信号与噪声功率相当。单音能量集中，白噪声分散，所以局部主峰可能仍很明显。纯噪声也有最大频点，而默认阈值只排除零功率。可进一步研究相对噪声底的峰值突出程度与跨帧稳定性。
+
+**3. 为什么 440 Hz 的二次谐波可能让系统误报 A5？**
+
+当前系统选择最大频谱峰。若 880 Hz 分量对应的频点功率更高，系统就会输出 A5。插值只细化已选峰的位置。若目标是基频，可在后续比较候选基频及其整数倍分量的联合证据，并单独统计八度误识别率。
+
 ## W1-T16 · Python 全链路与 RTL 黄金参考模型
 
 [单帧接口与向量生成](fixed_pipeline.py) · [自动化测试](test_fixed_pipeline.py) · [七帧结果](fixed_pipeline_results.csv) · [逐级黄金向量](test_vectors/e2e/)
