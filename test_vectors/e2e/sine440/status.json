@@ -1,0 +1,22 @@
+{
+  "case": "sine440",
+  "valid": true,
+  "status": "ok",
+  "dc_sum": 253087935,
+  "dc_mean": 247156,
+  "peak_status": "ok",
+  "peak_index": 9,
+  "left": 15019371833,
+  "peak_power": 225855065780,
+  "right": 166981881604,
+  "interpolation_status": "ok",
+  "raw_mhz": 421875,
+  "curvature_q16": 284661,
+  "delta_q16": 26228,
+  "frequency_mhz": 440635,
+  "pitch_status": "ok",
+  "midi": 69,
+  "note": "A4",
+  "octave": 4,
+  "centi_cent": 249
+}

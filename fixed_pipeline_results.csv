@@ -1,0 +1,8 @@
+case,valid,status,dc_sum,dc_mean,peak_status,peak_index,left,peak_power,right,interpolation_status,raw_mhz,curvature_q16,delta_q16,frequency_mhz,pitch_status,midi,note,octave,centi_cent
+sine220,True,ok,396732374,387433,ok,5,144694778769,242944160381,22049896525,ok,234375,275994,-21117,219271,ok,57,A3,3,-575
+sine440,True,ok,253087935,247156,ok,9,15019371833,225855065780,166981881604,ok,421875,284661,26228,440635,ok,69,A4,4,249
+sine880,True,ok,66265329,64712,ok,19,123014918245,256727399625,31111122365,ok,890625,269199,-15830,879303,ok,81,A5,5,-137
+sine1500,True,ok,-32,-1,ok,32,68783052112,274286828201,68784633770,ok,1500000,261404,0,1500000,ok,90,F#6,6,2325
+biased440,True,ok,2299336402,2245445,ok,9,5407021777,81307515937,60113631250,ok,421875,284541,26213,440624,ok,69,A4,4,245
+silence,False,zero_power,0,0,zero_power,,,,,zero_power,,,,,invalid_upstream,,,,
+dc,False,zero_power,126418944,123456,zero_power,,,,,zero_power,,,,,invalid_upstream,,,,

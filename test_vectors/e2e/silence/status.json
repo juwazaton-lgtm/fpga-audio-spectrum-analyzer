@@ -1,0 +1,22 @@
+{
+  "case": "silence",
+  "valid": false,
+  "status": "zero_power",
+  "dc_sum": 0,
+  "dc_mean": 0,
+  "peak_status": "zero_power",
+  "peak_index": null,
+  "left": null,
+  "peak_power": null,
+  "right": null,
+  "interpolation_status": "zero_power",
+  "raw_mhz": null,
+  "curvature_q16": null,
+  "delta_q16": null,
+  "frequency_mhz": null,
+  "pitch_status": "invalid_upstream",
+  "midi": null,
+  "note": null,
+  "octave": null,
+  "centi_cent": null
+}
