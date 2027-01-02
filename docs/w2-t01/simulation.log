@@ -1,0 +1,49 @@
+$ vlog -version
+Model Technology ModelSim ALTERA vlog 10.5b Compiler 2016.10 Oct  5 2016
+$ vsim -version
+Model Technology ModelSim ALTERA STARTER EDITION vsim 10.5b Simulator 2016.10 Oct  5 2016
+$ vlib work
+
+$ vlog -work work ../../rtl/signed_smoke.v ../../tb/tb_signed_smoke.v
+Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+Start time: 12:23:09 on Jan 02,2027
+vlog -work work ../../rtl/signed_smoke.v ../../tb/tb_signed_smoke.v
+-- Compiling module signed_smoke
+-- Compiling module tb_signed_smoke
+
+Top level modules:
+	tb_signed_smoke
+End time: 12:23:09 on Jan 02,2027, Elapsed time: 0:00:00
+Errors: 0, Warnings: 0
+$ vsim -c -onfinish stop work.tb_signed_smoke -do "do ../../scripts/smoke.do"
+Reading <ModelSim>/tcl/vsim/pref.tcl
+
+# 10.5b
+
+# vsim -c -onfinish stop work.tb_signed_smoke -do "do ../../scripts/smoke.do"
+# Start time: 12:23:09 on Jan 02,2027
+# Loading work.tb_signed_smoke
+# Loading work.signed_smoke
+# do ../../scripts/smoke.do
+# MEM words=1024 addr55=fca63c signed=-219588 addr82=8001cc signed=-8388148
+# initial reset t_ns=6 ext=0 half=0
+# cycle=1 t_ns=16 rst_n=1 in=7 ext=7 half=3
+# cycle=2 t_ns=26 rst_n=1 in=-3 ext=-3 half=-2
+# cycle=3 t_ns=36 rst_n=1 in=-1 ext=-1 half=-1
+# cycle=4 t_ns=46 rst_n=1 in=0 ext=0 half=0
+# cycle=5 t_ns=56 rst_n=1 in=8388607 ext=8388607 half=4194303
+# cycle=6 t_ns=66 rst_n=1 in=-8388608 ext=-8388608 half=-4194304
+# cycle=7 t_ns=76 rst_n=0 in=9 ext=0 half=0
+# cycle=8 t_ns=86 rst_n=1 in=482882 ext=482882 half=241441
+# cycle=9 t_ns=96 rst_n=1 in=-219588 ext=-219588 half=-109794
+# cycle=10 t_ns=106 rst_n=1 in=-701941 ext=-701941 half=-350971
+# cycles=10 errors=0
+# PASS
+# ** Note: $finish    : ../../tb/tb_signed_smoke.v(88)
+#    Time: 109 ns  Iteration: 0  Instance: /tb_signed_smoke
+# Break in Module tb_signed_smoke at ../../tb/tb_signed_smoke.v line 88
+# Stopped at ../../tb/tb_signed_smoke.v line 88
+# End time: 12:23:10 on Jan 02,2027, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+MEM CHECK: 1024/1024 signed words matched
+VCD CHECK: 11/11 rising edges matched; synchronous reset and registered hold verified

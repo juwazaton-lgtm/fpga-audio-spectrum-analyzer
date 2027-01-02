@@ -1,0 +1,11 @@
+# Local simulation and Python outputs
+/build/
+/work/
+/transcript
+/modelsim.ini
+*.wlf
+*.vcd
+!docs/w2-t01/smoke.vcd
+__pycache__/
+*.py[cod]
+.venv/

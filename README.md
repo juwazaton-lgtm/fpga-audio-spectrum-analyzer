@@ -36,6 +36,12 @@
 
 ---
 
+## W2-T01 · 零成本 Verilog 仿真环境与冒烟测试
+
+[仿真说明与面试问答](docs/w2-t01/README.md) · [RTL](rtl/signed_smoke.v) · [自检 Testbench](tb/tb_signed_smoke.v) · [实际日志](docs/w2-t01/simulation.log) · [VCD](docs/w2-t01/smoke.vcd) · [波形图](docs/w2-t01/waveform.png)
+
+在已有 ModelSim、Python 和仓库依赖的环境中，从根目录运行 `python scripts/run_smoke.py`。本次用 ModelSim Altera Starter Edition 10.5b 验证有符号扩位、算术右移、时钟及同步复位。10 个测试周期全部通过，冻结 PCM 文件的 1024 个字和 VCD 的 11 个上升沿均已独立核对。这里只验证最小 RTL 示例及仿真流程，音频模块的 RTL 验证仍待开展。
+
 ## W1-T17 · 算法鲁棒性与已知局限
 
 **冻结基准**为 [W1-T16 提交 ba365698a2ab68c89ec7d3a564ae67994e87f832](https://github.com/juwazaton-lgtm/fpga-audio-spectrum-analyzer/tree/ba365698a2ab68c89ec7d3a564ae67994e87f832)。该快照保留完整 Python 黄金参考模型、ROM、[三组逐级向量](https://github.com/juwazaton-lgtm/fpga-audio-spectrum-analyzer/tree/ba365698a2ab68c89ec7d3a564ae67994e87f832/test_vectors/e2e)及结果。W1-T17 只调用原接口，沿用默认功率下限 1。
