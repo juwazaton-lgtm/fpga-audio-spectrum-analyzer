@@ -36,6 +36,12 @@
 
 ---
 
+## W2-T02 · I²S 左声道接收与串行回放
+
+[设计说明与问答](docs/w2-t02/README.md) · [接收器](rtl/i2s_rx.v) · [自检测试台](tb/tb_i2s_rx.v) · [实际日志](docs/w2-t02/simulation.log) · [关键波形](docs/w2-t02/waveform.png)
+
+在 W2-T01 环境执行 `python scripts/run_i2s_rx.py`。测试台逐位发送冻结的 1024 个左声道 PCM 字，记分板和独立回读均零失配。包含定向测试共 1035 帧、1032 个有效脉冲，另 3 帧因启动或中途复位被丢弃。验证范围仅为 BCLK 域接收逻辑与虚拟串行激励。
+
 ## W2-T01 · 零成本 Verilog 仿真环境与冒烟测试
 
 [仿真说明与面试问答](docs/w2-t01/README.md) · [RTL](rtl/signed_smoke.v) · [自检 Testbench](tb/tb_signed_smoke.v) · [实际日志](docs/w2-t01/simulation.log) · [VCD](docs/w2-t01/smoke.vcd) · [波形图](docs/w2-t01/waveform.png)

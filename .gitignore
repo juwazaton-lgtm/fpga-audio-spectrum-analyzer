@@ -6,6 +6,7 @@
 *.wlf
 *.vcd
 !docs/w2-t01/smoke.vcd
+!docs/w2-t02/i2s_rx.vcd
 __pycache__/
 *.py[cod]
 .venv/
